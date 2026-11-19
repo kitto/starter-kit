@@ -23,6 +23,9 @@ export default defineConfig({
 		}),
 		sveltekit({
 			adapter: adapter(),
+			// Set this when prerendering: without it `url.origin` is `http://sveltekit-prerender` at build time,
+			// which ends up in the canonical, og:url and JSON-LD that seo.svelte emits.
+			// paths: { origin: 'https://example.com' },
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)

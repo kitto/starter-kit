@@ -36,23 +36,23 @@
 
 {#if show_loading_bar}
 	<div class="progress">
-		<div class="bar" style="width: {progress.current * 100}%"></div>
+		<div class="bar" style:transform="scaleX({progress.current})"></div>
 	</div>
 {/if}
 
-<style>
+<style lang="css">
 	.progress {
-		background-color: var(--c-black);
-		height: 0.125rem;
+		background-color: currentColor;
+		block-size: 0.125rem;
+		inset: 0 0 auto;
 		position: fixed;
-		top: 0;
-		width: 100%;
-		will-change: transform;
 		z-index: 2000;
 	}
 
 	.bar {
-		background-color: hsl(225 73% 57%);
-		height: 100%;
+		background-color: oklch(56.09% 0.1883 266.41);
+		block-size: 100%;
+		transform-origin: left;
+		will-change: transform;
 	}
 </style>

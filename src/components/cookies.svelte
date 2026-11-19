@@ -26,22 +26,21 @@
 		{/if}
 		<Button onclick={() => ($prefs.cookies = false)}>Opt-out</Button>
 		<Button onclick={() => (details = !details)}>Details</Button>
-		<div></div>
 		<Button onclick={() => ($prefs.cookies = true)}>Accept</Button>
 	</div>
 {/if}
 
-<style>
+<style lang="css">
 	.cookies {
-		background-color: white;
+		background-color: oklch(100% 0 0);
 		border-radius: var(--r-14);
-		box-shadow: 0 10px 40px hsl(0 0% 0% / 0.2);
+		box-shadow: 0 10px 40px oklch(0% 0 0 / 0.2);
 		color: var(--c-black);
 		display: grid;
 		gap: 0 2rem;
-		grid-template-columns: auto auto 1fr auto;
+		grid-template-columns: auto auto 1fr;
 		inset: auto auto 0.5rem 0.5rem;
-		max-width: min(48ch, 100% - 1rem);
+		max-inline-size: min(48ch, 100% - 1rem);
 		padding: 2rem;
 		position: fixed;
 		z-index: 1;
@@ -51,10 +50,15 @@
 		}
 	}
 
+	/* :global because the Accept button's element is rendered by the Button component. */
+	.cookies > :global(:last-child) {
+		justify-self: end;
+	}
+
 	.title {
 		grid-column: 1 / -1;
 		font: 500 var(--f-body);
-		margin-bottom: 1rem;
+		margin-block-end: 1rem;
 	}
 
 	.details {

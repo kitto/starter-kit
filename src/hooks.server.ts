@@ -21,9 +21,10 @@ export function handleError(input) {
 export const handle = async ({ event, resolve }) => {
 	const response = await resolve(event)
 
-	response.headers.set('Cache-Control', 'no-cache')
+	// Only a fallback, so routes can set their own caching with `setHeaders`.
+	if (!response.headers.has('Cache-Control')) response.headers.set('Cache-Control', 'no-cache')
 	response.headers.set('Content-Security-Policy', "frame-ancestors 'self'")
-	response.headers.set('Permissions-Policy', 'fullscreen=*')
+	response.headers.set('Permissions-Policy', 'camera=(), geolocation=(), microphone=()')
 	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
 	response.headers.set('X-Content-Type-Options', 'nosniff')
 

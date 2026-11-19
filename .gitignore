@@ -24,4 +24,3 @@ vite.config.ts.timestamp-*
 
 # SSL
 *.pem
-.claude/settings.json

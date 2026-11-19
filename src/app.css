@@ -2,7 +2,7 @@
 
 :root {
 	/* Colors */
-	--c-black: hsl(230 50% 4%);
+	--c-black: oklch(13% 0.0203 272.17);
 
 	/* Radius */
 	--r-x: 1000px;
@@ -34,7 +34,10 @@
 
 html {
 	-webkit-font-smoothing: antialiased;
-	scroll-behavior: smooth;
+
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
 }
 
 body {
@@ -51,14 +54,14 @@ a {
 }
 
 hr {
-	background-color: var(--c-black);
+	background-color: currentColor;
+	block-size: 0.5px;
 	border: none;
-	height: 0.5px;
-	width: 100%;
+	inline-size: 100%;
 }
 
 .contain {
-	margin: 0 auto;
-	max-width: var(--s-wrap);
-	width: 90vw;
+	inline-size: 90vw;
+	margin-inline: auto;
+	max-inline-size: var(--s-wrap);
 }

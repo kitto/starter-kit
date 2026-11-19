@@ -120,7 +120,7 @@
 			example: `@import 'kitto/unify';
 
 :root {
-  --c-black: hsl(230 50% 4%);
+  --c-black: oklch(13% 0.0203 272.17);
   --f-h1: fluid(2.5rem, 5rem) / 1.2 var(--f-family);
   /* … */
 }`
@@ -158,9 +158,9 @@ bun dev   # https://localhost:5173 when certs are present`
 		{
 			title: 'Version and build metadata',
 			badge: 'vite.config.ts · +layout.svelte',
-			desc: '`import.meta.env` exposes package name, version, a build timestamp, and the deploy environment (development / preview / production, auto-detected on Vercel & Cloudflare); the layout also mirrors version/build in `<meta>` tags for quick checks in the DOM. The timestamp below is rendered live with `format_date` from kitto—it shows when you opened this page.',
+			desc: '`import.meta.env` exposes package name, version, a build timestamp, and the deploy environment (development / preview / production, auto-detected on Vercel, Netlify & Cloudflare); the layout also mirrors version/build in `<meta>` tags for quick checks in the DOM. The timestamp below is rendered live with `format_date` from kitto—it shows when you opened this page.',
 			example: `import.meta.env.name        // starter-kit
-import.meta.env.version     // 2.0.0
+import.meta.env.version     // ${import.meta.env.version}
 import.meta.env.build       // ${opened}
 import.meta.env.environment // development`
 		},
